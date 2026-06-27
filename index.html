@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>E视健眼镜 — 专业验光配镜 · 深圳东门老街</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAFA;
+  --card: #FFFFFF;
+  --primary: #18181B;
+  --secondary: #71717A;
+  --accent: #2563EB;
+  --accent-light: #DBEAFE;
+  --accent-light2: #E8ECF0;
+  --footer-bg: #18181B;
+  --footer-text: #A1A1AA;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  color: var(--primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ===== MOBILE-FIRST: Default mobile styles ===== */
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 56px;
+  background: var(--card);
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  border-radius: 6px;
+}
+
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.nav-links { display: none; }
+.nav-links a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+.header-cta { display: none; }
+
+/* Hamburger button */
+.hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--bg);
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--primary);
+  position: absolute;
+  transition: 0.3s;
+}
+.hamburger span:nth-child(1) { transform: translateY(-5px); }
+.hamburger span:nth-child(3) { transform: translateY(5px); }
+
+/* Mobile nav overlay */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  z-index: 99;
+  flex-direction: column;
+  padding: 16px;
+  gap: 4px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  display: block;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+.mobile-nav .nav-cta {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--accent);
+  color: #FFF;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+.btn-lg { font-size: 16px; padding: 14px 32px; }
+
+.btn-outline {
+  background: var(--accent-light2);
+  color: var(--primary);
+}
+.btn-outline:hover { background: #dde3ea; }
+
+/* ===== Hero ===== */
+.hero {
+  padding: 40px 16px 48px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  padding: 6px 14px;
+  background: var(--accent-light);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.hero-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.hero-ctas .btn { width: 100%; }
+
+.hero-visual {
+  width: 100%;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 56px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.section-white { background: var(--card); }
+.section-gray { background: var(--bg); }
+.section-dark { background: var(--footer-bg); color: #FFFFFF; }
+
+.section-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 36px;
+}
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.section-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secondary);
+  line-height: 1.6;
+}
+
+/* ===== Problem Cards ===== */
+.problems-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.problem-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--bg);
+  padding: 20px;
+}
+.problem-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #FEE2E2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #DC2626;
+  font-weight: 700;
+  font-family: 'Work Sans', sans-serif;
+}
+.problem-text { display: flex; flex-direction: column; gap: 4px; }
+.problem-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.problem-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+
+/* ===== Solution Steps ===== */
+.steps-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-text { display: flex; flex-direction: column; gap: 4px; }
+.step-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.step-desc {
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+
+/* ===== Feature Blocks ===== */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.feature-card-vert {
+  background: var(--card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.fc-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.fc-text { display: flex; flex-direction: column; gap: 8px; }
+.fc-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.fc-desc {
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.6;
+}
+
+.fc-image {
+  width: 100%;
+  aspect-ratio: 16/11;
+  background: #F3F4F6;
+  overflow: hidden;
+}
+.fc-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-light2);
+}
+.carousel-dot.active { background: var(--accent); }
+
+/* ===== Secondary Features Grid ===== */
+.features-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sf-card {
+  background: var(--bg);
+  padding: 20px;
+  text-align: center;
+}
+.sf-icon {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.sf-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.sf-desc {
+  font-size: 12px;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+
+/* ===== Pricing ===== */
+.pricing-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.price-card {
+  background: var(--card);
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+.price-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.price-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.price-amount {
+  margin-bottom: 8px;
+}
+.price-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.price-unit {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.price-note {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.price-divider {
+  width: 100%;
+  height: 1px;
+  background: #F3F4F6;
+  margin-bottom: 14px;
+}
+.price-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.price-item {
+  font-size: 13px;
+  color: var(--primary);
+}
+
+/* ===== FAQ ===== */
+.faq-list {
+  width: 100%;
+}
+.faq-item {
+  background: var(--bg);
+  padding: 20px;
+  margin-bottom: 8px;
+}
+.faq-q {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.faq-a {
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.6;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--footer-bg);
+  padding: 40px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ft-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.ft-logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.ft-address {
+  font-size: 13px;
+  color: var(--footer-text);
+  line-height: 1.6;
+}
+.ft-hours {
+  font-size: 13px;
+  color: var(--footer-text);
+}
+
+.divider { width: 100%; height: 1px; background: #27272A; }
+
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.qr-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.qr-box {
+  width: 140px;
+  height: 140px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.map-nav-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.map-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  background: #27272A;
+  text-decoration: none;
+}
+.map-nav-btn .nav-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.map-nav-btn .nav-desc {
+  font-size: 12px;
+  color: var(--footer-text);
+}
+
+.ft-copyright {
+  font-size: 12px;
+  color: var(--footer-text);
+}
+
+/* ========================================================
+   TABLET (≥640px)
+   ======================================================== */
+@media (min-width: 640px) {
+  .header { padding: 0 32px; height: 64px; }
+  .hero { padding: 60px 32px; }
+  .hero-title { font-size: 40px; }
+  .hero-sub { font-size: 16px; max-width: 480px; }
+  .hero-ctas { flex-direction: row; width: auto; }
+  .hero-ctas .btn { width: auto; }
+  .hero-visual { max-width: 520px; }
+
+  .section { padding: 72px 32px; }
+  .section-title { font-size: 30px; }
+
+  .problems-row { flex-direction: row; }
+  .problem-card { flex: 1; }
+
+  .steps-row { flex-direction: row; flex-wrap: wrap; }
+  .step-card { flex: 1; min-width: 220px; }
+
+  .features-grid { flex-direction: row; flex-wrap: wrap; }
+  .sf-card { flex: 1; min-width: 200px; }
+
+  .pricing-row { flex-direction: row; }
+  .price-card { flex: 1; }
+
+  .map-nav-row { flex-direction: row; }
+  .map-nav-btn { flex: 1; }
+
+  .footer { padding: 56px 32px 32px; }
+}
+
+/* ========================================================
+   DESKTOP (≥1024px)
+   ======================================================== */
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 80px;
+    height: 72px;
+    border-bottom: none;
+  }
+  .logo-text { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+
+  .hamburger { display: none; }
+  .mobile-nav { display: none !important; }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+  .header-cta:hover { opacity: 0.9; }
+
+  .hero {
+    flex-direction: row;
+    padding: 100px 80px;
+    text-align: left;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero > *:first-child { flex: 1; align-items: flex-start; }
+  .hero-title { font-size: 56px; }
+  .hero-sub { max-width: 560px; }
+  .hero-visual { width: 480px; aspect-ratio: auto; height: 400px; max-width: none; }
+  .hero-badge { font-size: 14px; }
+
+  .section { padding: 100px 80px; }
+  .section-header { max-width: 640px; margin-bottom: 60px; }
+  .section-title { font-size: 36px; }
+  .section-desc { font-size: 18px; }
+
+  .problem-card { padding: 32px; }
+  .problem-icon { width: 48px; height: 48px; }
+  .problem-title { font-size: 18px; }
+  .problem-desc { font-size: 15px; }
+
+  .step-card { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .step-num { width: 56px; height: 56px; font-size: 24px; }
+  .step-title { font-size: 18px; }
+  .step-desc { font-size: 15px; }
+
+  .feature-list { gap: 40px; }
+
+  .feature-card-vert {
+    flex-direction: row;
+    text-align: left;
+    gap: 80px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .feature-card-vert.reverse { flex-direction: row-reverse; }
+  .feature-card-vert .fc-icon { display: none; }
+  .feature-card-vert .fc-title { font-size: 28px; }
+  .feature-card-vert .fc-desc { font-size: 16px; }
+  .feature-card-vert .fc-image { max-width: 400px; height: 260px; aspect-ratio: auto; }
+
+  .sf-card { padding: 32px; text-align: left; }
+  .sf-title { font-size: 18px; }
+  .sf-desc { font-size: 15px; }
+  .sf-icon { font-size: 24px; }
+
+  .price-card { padding: 40px; }
+  .price-title { font-size: 24px; }
+  .price-value { font-size: 42px; }
+  .price-item { font-size: 15px; }
+
+  .faq-list { max-width: 800px; }
+  .faq-item { background: transparent; padding: 24px 0; border-bottom: 1px solid var(--accent-light2); margin-bottom: 0; }
+  .faq-q { font-size: 18px; }
+  .faq-a { font-size: 15px; }
+
+  .footer {
+    padding: 80px 80px 40px;
+    gap: 60px;
+    text-align: left;
+    align-items: stretch;
+  }
+  .footer-top {
+    display: flex;
+    gap: 80px;
+    width: 100%;
+  }
+  .footer-brand-col { width: 280px; display: flex; flex-direction: column; gap: 16px; }
+  .footer-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col-title { font-size: 14px; font-weight: 600; color: #FFFFFF; }
+  .footer-col a, .footer-col p { font-size: 14px; color: var(--footer-text); text-decoration: none; line-height: 1.6; }
+  .footer-col a:hover { color: #FFFFFF; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .ft-copyright { font-size: 13px; }
+
+  .qr-box { width: 100px; height: 100px; }
+}
+
+/* ========================================================
+   LARGE DESKTOP (≥1440px)
+   ======================================================== */
+@media (min-width: 1440px) {
+  body {
+    display: flex;
+    justify-content: center;
+  }
+  .page-wrapper {
+    width: 1440px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="home">
+    <div class="logo-area">
+      <div class="logo-icon">E</div>
+      <span class="logo-text">E视健眼镜</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="active">首页</a>
+      <a href="#services">产品服务</a>
+      <a href="#location">到店指引</a>
+      <a href="#about">关于我们</a>
+    </nav>
+    <a href="#contact" class="header-cta">预约验光</a>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#home">首页</a>
+    <a href="#services">产品服务</a>
+    <a href="#location">到店指引</a>
+    <a href="#about">关于我们</a>
+    <a href="#contact" class="nav-cta">联系我们</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="hero-badge">东门老街 · 金世界商业中心</div>
+      <h1 class="hero-title">看清世界，<br>从一副好眼镜开始</h1>
+      <p class="hero-sub">专业验光配镜 · 镜架镜片零售批发 · 太阳镜智能眼镜<br>深圳东门实体店，品质看得见摸得着</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-lg">导航到店</a>
+        <a href="#contact" class="btn btn-lg btn-outline">联系我们</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/images/2_24.png" alt="E视健眼镜门店">
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM SECTION ===== -->
+  <section class="section section-white" id="problems">
+    <div class="section-header">
+      <div class="section-label">配镜的烦恼</div>
+      <h2 class="section-title">你是否也经历过这些？</h2>
+      <p class="section-desc">在 E视健，让选镜配镜变成一件简单、放心的事</p>
+    </div>
+    <div class="problems-row">
+      <div class="problem-card">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <div class="problem-title">价格不透明</div>
+          <div class="problem-desc">传统眼镜店价格虚高，镜架镜片分开收费，总价难以预估</div>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <div class="problem-title">选择太少</div>
+          <div class="problem-desc">款式单一找不到适合风格，网购眼镜戴着不合适退货又麻烦</div>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <div class="problem-title">验光不专业</div>
+          <div class="problem-desc">快速验光度数不准，戴上头晕不适，对眼睛造成二次伤害</div>
+        </div>
+      </div>
+    </div>
+    <!-- Solution -->
+    <div class="section-header" style="margin-top: 48px; margin-bottom: 0;">
+      <div class="section-label" style="color: var(--accent);">在E视健，配镜很简单</div>
+    </div>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">进店挑选镜架</div>
+          <div class="step-desc">几千款时尚镜架任你试戴，找到最适合你的那一款</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">专业验光</div>
+          <div class="step-desc">进口验光设备，资深验光师一对一精准测量</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <div class="step-title">立等可取</div>
+          <div class="step-desc">最快30分钟取镜，无需多跑一趟</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE FEATURES ===== -->
+  <section class="section section-gray" id="services">
+    <div class="section-header">
+      <div class="section-label">为什么选择E视健</div>
+      <h2 class="section-title">专业、实惠、便捷的一站式配镜体验</h2>
+    </div>
+    <div class="feature-list">
+      <div class="feature-card-vert">
+        <div class="fc-icon">👓</div>
+        <div class="fc-text">
+          <div class="fc-title">几千款镜架任选</div>
+          <div class="fc-desc">从经典款到时尚款，从金属到板材，从日韩到欧美风格，满足不同年龄和场合需求。</div>
+        </div>
+        <div class="fc-image">
+          <img src="assets/images/2_88.png" alt="E视健镜架展示">
+        </div>
+        <div class="carousel-dots">
+          <span class="carousel-dot active"></span>
+          <span class="carousel-dot"></span>
+          <span class="carousel-dot"></span>
+          <span class="carousel-dot"></span>
+        </div>
+      </div>
+
+      <div class="feature-card-vert reverse">
+        <div class="fc-icon">🔬</div>
+        <div class="fc-text">
+          <div class="fc-title">进口验光设备</div>
+          <div class="fc-desc">采用日本Topcon全自动综合验光仪，资深验光师一对一服务，确保度数精准舒适。</div>
+        </div>
+        <div class="fc-image">
+          <img src="assets/images/2_85.png" alt="E视健验光服务">
+        </div>
+      </div>
+
+      <div class="feature-card-vert">
+        <div class="fc-icon">⚡</div>
+        <div class="fc-text">
+          <div class="fc-title">镜架+镜片 ¥128起</div>
+          <div class="fc-desc">套餐一口价，包含镜架+1.56非球面镜片，无隐形消费。高度数、功能镜片按需升级。</div>
+        </div>
+        <div class="fc-image">
+          <img src="assets/images/2_97.png" alt="E视健太阳镜">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECONDARY FEATURES ===== -->
+  <section class="section section-white" id="about">
+    <div class="section-header">
+      <div class="section-label">更多贴心服务</div>
+      <h2 class="section-title">每一副眼镜都用心对待</h2>
+    </div>
+    <div class="features-grid">
+      <div class="sf-card">
+        <div class="sf-icon">🕐</div>
+        <div class="sf-title">上午10点至晚上10点</div>
+        <div class="sf-desc">超长营业时间，下班也能来</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-icon">📍</div>
+        <div class="sf-title">东门老街核心位置</div>
+        <div class="sf-desc">地铁直达，逛街顺便配镜</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-icon">🛠</div>
+        <div class="sf-title">免费维修调整</div>
+        <div class="sf-desc">终身免费清洗保养</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section section-gray" id="pricing">
+    <div class="section-header">
+      <div class="section-label">透明定价</div>
+      <h2 class="section-title">价格公开透明，不花冤枉钱</h2>
+      <p class="section-desc">一口价，无隐形消费</p>
+    </div>
+    <div class="pricing-row">
+      <div class="price-card">
+        <div class="price-label">验光服务</div>
+        <div class="price-title">专业验光检查</div>
+        <div class="price-amount">
+          <span class="price-value">¥30起</span>
+          <span class="price-unit">/ 次</span>
+        </div>
+        <div class="price-note">配镜即免验光费</div>
+        <div class="price-divider"></div>
+        <div class="price-items">
+          <div class="price-item">进口全自动电脑验光仪</div>
+          <div class="price-item">综合验光仪精细检测</div>
+          <div class="price-item">持证验光师一对一服务</div>
+          <div class="price-item">出具详细验光单</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-label">配镜套餐</div>
+        <div class="price-title">镜架 + 镜片</div>
+        <div class="price-amount">
+          <span class="price-value">¥128起</span>
+          <span class="price-unit">/ 套</span>
+        </div>
+        <div class="price-note">含免费验光</div>
+        <div class="price-divider"></div>
+        <div class="price-items">
+          <div class="price-item">几千款镜架任选</div>
+          <div class="price-item">品牌镜片按需搭配</div>
+          <div class="price-item">精准加工、试戴调整</div>
+          <div class="price-item">免费售后微调清洗</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-label">批发合作</div>
+        <div class="price-title">批量采购</div>
+        <div class="price-amount">
+          <span class="price-value">询价</span>
+        </div>
+        <div class="price-note">量大价优</div>
+        <div class="price-divider"></div>
+        <div class="price-items">
+          <div class="price-item">镜架镜片批量供货</div>
+          <div class="price-item">多品牌渠道代理</div>
+          <div class="price-item">灵活起订量</div>
+          <div class="price-item">长期合作优惠</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section-white" id="faq">
+    <div class="section-header">
+      <div class="section-label">常见问题</div>
+      <h2 class="section-title">你可能想了解</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">配一副眼镜需要多长时间？</div>
+        <div class="faq-a">常规度数最快30分钟可取，特殊度数或功能性镜片约1-2小时。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">可以只配镜片不换镜架吗？</div>
+        <div class="faq-a">可以的，您可以自带镜架来配镜片，我们也提供单独配镜片服务。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">高度数配镜价格一样吗？</div>
+        <div class="faq-a">超过600度或散光超过200度建议升级超薄镜片，具体价格到店咨询。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">有售后保障吗？</div>
+        <div class="faq-a">提供终身免费清洗保养，框架非人为损坏保修，镜片度数不适可免费重配。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">需要提前预约吗？</div>
+        <div class="faq-a">建议提前预约以确保优先服务，也可直接到店，营业时间内我们都会接待。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">支持哪些支付方式？</div>
+        <div class="faq-a">支持微信支付、支付宝、现金支付。批发客户可支持银行转账。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <div class="ft-logo-icon">E</div>
+          <span class="ft-logo-text">E视健眼镜</span>
+        </div>
+        <p class="ft-address">深圳市罗湖区东门老街<br>金世界商业中心东门眼镜城<br>2楼2035档口</p>
+        <p class="ft-hours">营业时间：上午10:00 - 晚上10:00</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">快速导航</div>
+        <a href="#home">首页</a>
+        <a href="#services">产品服务</a>
+        <a href="#location" id="ft-location-link">到店指引</a>
+        <a href="#about">关于我们</a>
+      </div>
+      <div class="footer-col" id="location">
+        <div class="footer-col-title">联系我们</div>
+        <p>深圳罗湖东门老街</p>
+        <p>金世界商业中心2楼2035</p>
+        <div class="qr-section">
+          <span class="qr-label">扫码添加微信</span>
+          <div class="qr-box">
+            <img src="assets/images/3_1.png" alt="微信二维码">
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">营业时间</div>
+        <p>周一至周日</p>
+        <p>上午10点至晚上10点</p>
+        <p style="margin-top:12px;">节假日正常营业</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="qr-section">
+      <span class="qr-label">一键导航到店</span>
+    </div>
+    <div class="map-nav-row">
+      <a href="https://uri.amap.com/marker?position=114.121361,22.545451&name=E视健眼镜&coordinate=gaode" target="_blank" rel="noopener" class="map-nav-btn">
+        <span class="nav-label">高德地图</span>
+        <span class="nav-desc">一键导航到店</span>
+      </a>
+      <a href="https://api.map.baidu.com/marker?location=22.551790,114.127780&title=E视健眼镜&content=东门老街金世界商业中心东门眼镜城2楼2035档口&output=html" target="_blank" rel="noopener" class="map-nav-btn">
+        <span class="nav-label">百度地图</span>
+        <span class="nav-desc">直达店铺位置</span>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-bottom">
+      <span class="ft-copyright">&copy; 2026 深圳市罗湖区E视健眼镜店</span>
+    </div>
+  </footer>
+
+</div><!-- /.page-wrapper -->
+
+<script>
+// Hamburger menu toggle
+(function() {
+  var btn = document.getElementById('hamburger');
+  var nav = document.getElementById('mobileNav');
+  var links = nav.querySelectorAll('a');
+
+  btn.addEventListener('click', function() {
+    nav.classList.toggle('open');
+  });
+
+  links.forEach(function(link) {
+    link.addEventListener('click', function() {
+      nav.classList.remove('open');
+    });
+  });
+
+  // Close nav when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
